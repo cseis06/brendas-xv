@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream:      #FCF7F5;
+  --color-blush-50:   #FDF0F3;
+  --color-blush-100:  #F2E0E4;
+  --color-blush-200:  #E6C4CB;
+  --color-rose-300:   #C9A0A8;
+  --color-rose-500:   #9E7078;
+  --color-rose-700:   #7A5060;
+  --color-silver-100: #EEEDF5;
+  --color-silver-300: #D4D6E4;
+  --color-silver-500: #A8AABC;
+  --color-ink:        #2D1E22;
+  --color-ink-soft:   #7A5060;
+  --color-ink-muted:  #B09098;
+
+  --font-script:  'Great Vibes', cursive;
+  --font-display: 'Dancing Script', cursive;
+  --font-sans:    'DM Sans', sans-serif;
+
+  --animate-float:       float 6s ease-in-out infinite;
+  --animate-float-slow:  float 9s ease-in-out infinite;
+  --animate-sparkle:     sparkle 3.5s ease-in-out infinite;
+  --animate-spin-disco:  spin-disco 30s linear infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  25%  { transform: translateY(-9px) rotate(-2deg); }
+  50%  { transform: translateY(-16px) rotate(0deg); }
+  75%  { transform: translateY(-9px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0;   transform: scale(0.3) rotate(0deg); }
+  50%       { opacity: 1;   transform: scale(1)   rotate(180deg); }
+}
+
+@keyframes spin-disco {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { opacity: 0.9; transform: translateX(-50%) translateY(0); }
+  50%       { opacity: 0.3; transform: translateX(-50%) translateY(8px); }
+}
+
+
+.disco-burst {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,   rgba(201,160,168,0.04) 12deg,  transparent 24deg,
+    rgba(212,214,228,0.06) 36deg,  transparent 48deg,
+    rgba(201,160,168,0.03) 60deg,  transparent 72deg,
+    rgba(212,214,228,0.05) 84deg,  transparent 96deg,
+    rgba(201,160,168,0.04) 108deg, transparent 120deg,
+    rgba(212,214,228,0.06) 132deg, transparent 144deg,
+    rgba(201,160,168,0.03) 156deg, transparent 168deg,
+    rgba(212,214,228,0.05) 180deg, transparent 192deg,
+    rgba(201,160,168,0.04) 204deg, transparent 216deg,
+    rgba(212,214,228,0.06) 228deg, transparent 240deg,
+    rgba(201,160,168,0.03) 252deg, transparent 264deg,
+    rgba(212,214,228,0.05) 276deg, transparent 288deg,
+    rgba(201,160,168,0.04) 300deg, transparent 312deg,
+    rgba(212,214,228,0.06) 324deg, transparent 336deg,
+    rgba(201,160,168,0.03) 348deg, transparent 360deg
+  );
+  animation: spin-disco 30s linear infinite;
+}
+
+.scroll-indicator {
+  width: 26px;
+  height: 40px;
+  border: 1.5px solid var(--color-rose-300);
+  border-radius: 13px;
+  position: relative;
+}
+
+.scroll-indicator::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background-color: var(--color-rose-300);
+  border-radius: 2px;
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disco-burst,
+  .scroll-indicator::after {
+    animation: none;
+  }
+}
