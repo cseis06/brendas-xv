@@ -12,14 +12,16 @@ export default function Hero() {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const targets = [
-      eyebrowRef.current,
-      firstNameRef.current,
-      lastNameRef.current,
-      badgeRef.current,
-      dateRef.current,
-      scrollRef.current,
-    ].filter((el): el is HTMLElement => el !== null)
+    const targets = (
+      [
+        eyebrowRef.current,
+        firstNameRef.current,
+        lastNameRef.current,
+        badgeRef.current,
+        dateRef.current,
+        scrollRef.current,
+      ] as Array<HTMLElement | null>
+    ).filter((el): el is HTMLElement => el !== null)
 
     if (!targets.length) return
 
